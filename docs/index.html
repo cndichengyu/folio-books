@@ -3,44 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>图书 · Folio Books — iOS 26 液态玻璃质感原生安卓阅读器</title>
-  <meta name="description" content="图书 Folio Books 是一款 1:1 匠心复刻 Apple Books iOS 26 体验的 Android 纯本地离线阅读器，支持 EPUB / PDF / TXT 精排、硬件级 Liquid Glass 实时折射与弹簧微动效，零联网、零广告。" />
+  <title>图书 · Folio Books — 一纸温润，万卷随行</title>
+  <meta name="description" content="图书 Folio Books：把纸质书的温润与沉浸阅读装进口袋，支持 EPUB、PDF 与 TXT 本地精排，纯净无打扰。" />
   <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-soft: #f5f5f7;
-      --bg-card: #ffffff;
-      --text: #1d1d1f;
-      --text-sub: #6e6e73;
-      --text-muted: #86868b;
-      --border: rgba(0, 0, 0, 0.08);
-      --accent: #ff6b00;
-      --accent-soft: rgba(255, 107, 0, 0.10);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.14);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-      --font-serif: "New York", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+      --desk-bg: #efe9de;
+      --paper: #fcfaf5;
+      --paper-tint: #f5efe4;
+      --paper-edge: #e5dccb;
+      --ink: #1e1a16;
+      --ink-sub: #5f574e;
+      --ink-muted: #938a7e;
+      --rule: rgba(46, 34, 20, 0.11);
+      --rule-strong: rgba(46, 34, 20, 0.22);
+      --accent: #e55e18;
+      --accent-soft: rgba(229, 94, 24, 0.10);
+      --ribbon: #cf3428;
+      --gold: #b88c46;
+      --glass-bg: rgba(252, 250, 245, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --spread-shadow:
+        0 24px 64px rgba(32, 22, 10, 0.13),
+        0 4px 14px rgba(32, 22, 10, 0.06),
+        -5px 0 0 -1px #f3ece0,
+        -6px 0 0 0 rgba(46, 34, 20, 0.12),
+        5px 0 0 -1px #f3ece0,
+        6px 0 0 0 rgba(46, 34, 20, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "New York", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #000000;
-        --bg-soft: #111114;
-        --bg-card: #18181c;
-        --text: #f5f5f7;
-        --text-sub: #a1a1a6;
-        --text-muted: #787880;
-        --border: rgba(255, 255, 255, 0.10);
-        --accent-soft: rgba(255, 132, 40, 0.16);
-        --glass-bg: rgba(28, 28, 32, 0.72);
-        --glass-border: rgba(255, 255, 255, 0.14);
-        --shadow-sm: 0 6px 24px rgba(0, 0, 0, 0.45);
-        --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.65);
+        --desk-bg: #0c0b0a;
+        --paper: #171513;
+        --paper-tint: #1f1c19;
+        --paper-edge: #2b2722;
+        --ink: #f3ede2;
+        --ink-sub: #afa69a;
+        --ink-muted: #787065;
+        --rule: rgba(255, 244, 228, 0.10);
+        --rule-strong: rgba(255, 244, 228, 0.20);
+        --accent: #ff8236;
+        --accent-soft: rgba(255, 130, 54, 0.16);
+        --glass-bg: rgba(26, 24, 21, 0.78);
+        --glass-border: rgba(255, 244, 228, 0.14);
+        --spread-shadow:
+          0 28px 72px rgba(0, 0, 0, 0.65),
+          -5px 0 0 -1px #211e1a,
+          -6px 0 0 0 rgba(255, 244, 228, 0.10),
+          5px 0 0 -1px #211e1a,
+          6px 0 0 0 rgba(255, 244, 228, 0.10);
       }
     }
 
@@ -48,22 +62,34 @@
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: var(--desk-bg);
+      color: var(--ink);
+      line-height: 1.7;
       overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* 细腻书纸肌理 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
 
-    /* ========== Floating Liquid Glass Navbar ========== */
+    /* ========== 顶部液态玻璃胶囊导航 ========== */
     .nav-wrap {
       position: fixed;
       top: 14px;
       left: 0;
       right: 0;
-      z-index: 100;
+      z-index: 120;
       display: flex;
       justify-content: center;
       padding: 0 16px;
@@ -73,46 +99,34 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 8px 10px 8px 14px;
+      gap: 20px;
+      padding: 7px 9px 7px 13px;
       border-radius: 999px;
       background: var(--glass-bg);
       backdrop-filter: blur(26px) saturate(185%);
       -webkit-backdrop-filter: blur(26px) saturate(185%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 30px rgba(24, 16, 8, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       max-width: 100%;
     }
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      font-family: var(--font-serif);
       font-weight: 700;
       font-size: 15px;
-      letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .nav-brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.30);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-    .nav-links a { transition: color 0.2s ease; white-space: nowrap; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-brand img { width: 27px; height: 27px; border-radius: 7px; box-shadow: 0 2px 8px rgba(229, 94, 24, 0.30); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; color: var(--ink-sub); }
+    .nav-links a { transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
     .nav-cta {
       padding: 8px 16px;
       border-radius: 999px;
-      background: var(--text);
-      color: var(--bg);
+      background: var(--ink);
+      color: var(--paper);
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
@@ -120,237 +134,555 @@
     }
     .nav-cta:hover { transform: scale(1.04); opacity: 0.92; }
 
-    /* ========== Layout Helpers ========== */
-    .container {
+    /* 页面右上角实体红丝带书签（显示当前阅读页码） */
+    .silk-ribbon {
+      position: fixed;
+      top: 0;
+      right: clamp(14px, 3vw, 38px);
+      z-index: 110;
+      width: 30px;
+      height: 58px;
+      background: linear-gradient(180deg, #df4031 0%, #bd281b 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      box-shadow: 0 8px 18px rgba(189, 40, 27, 0.34);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 11px;
+      color: rgba(255, 255, 255, 0.95);
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      transition: height 0.28s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+    .silk-ribbon:hover { height: 68px; }
+
+    /* ========== 书籍纸页容器（整站由一页页实体对开精装书组成） ========== */
+    .edition-wrap {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 86px 20px 0;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
     }
-    section { padding: 96px 0; position: relative; }
-    .section-soft { background: var(--bg-soft); }
 
-    .eyebrow {
-      display: inline-flex;
+    .book-sheet {
+      position: relative;
+      background: var(--paper);
+      border-radius: 26px;
+      border: 1px solid var(--rule);
+      box-shadow: var(--spread-shadow);
+      overflow: hidden;
+    }
+
+    /* 实体对开双页：左页 + 真实书脊中缝阴影 + 右页 */
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .book-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 56px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(38, 26, 12, 0.045) 38%,
+        rgba(38, 26, 12, 0.11) 50%,
+        rgba(38, 26, 12, 0.04) 62%,
+        transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .page-leaf {
+      padding: 50px 46px 56px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-single {
+      padding: 54px 48px 56px;
+      position: relative;
+    }
+
+    /* 每页页眉（Running Head）与页脚页码（Folio） */
+    .running-head {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .folio-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-serif);
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.01em;
-      margin-bottom: 18px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
-    .section-head {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 56px;
-    }
-    .section-head h2 {
-      font-size: clamp(30px, 4.6vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+    .book-h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
       margin-bottom: 14px;
     }
-    .section-head p {
-      font-size: clamp(15.5px, 1.8vw, 18.5px);
-      color: var(--text-sub);
-      line-height: 1.65;
+    .book-lead {
+      font-size: 15.5px;
+      color: var(--ink-sub);
+      line-height: 1.78;
     }
 
-    /* ========== Hero ========== */
-    .hero {
-      padding-top: 132px;
-      padding-bottom: 84px;
-      text-align: center;
-      background:
-        radial-gradient(640px 360px at 50% 0%, rgba(255, 128, 34, 0.13), transparent 70%),
-        var(--bg);
-    }
-    .hero-app-icon {
-      width: 82px;
-      height: 82px;
-      border-radius: 20px;
-      margin: 0 auto 22px;
-      box-shadow: 0 16px 38px rgba(255, 107, 0, 0.30);
-      display: block;
-    }
-    .hero h1 {
-      font-size: clamp(40px, 6.4vw, 68px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 18px;
-    }
-    .hero-sub {
-      max-width: 660px;
-      margin: 0 auto 32px;
-      font-size: clamp(16px, 2vw, 20px);
-      color: var(--text-sub);
-      line-height: 1.62;
-    }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+    /* 通用按钮 */
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 15px 28px;
+      gap: 9px;
+      padding: 14px 26px;
       border-radius: 999px;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 16px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 15px;
       font-weight: 600;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
-      transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s;
+      box-shadow: 0 12px 28px rgba(24, 16, 8, 0.18);
+      transition: transform 0.24s cubic-bezier(.22,1,.36,1), box-shadow 0.24s;
     }
-    .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 36px rgba(24, 16, 8, 0.25); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 15px 24px;
+      padding: 14px 22px;
       border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 15.5px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-size: 14.5px;
       font-weight: 600;
-      transition: transform 0.22s ease, background 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .btn-secondary:hover { transform: translateY(-2px); }
-    .hero-meta {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 58px;
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--rule-strong); }
+
+    /* ========== 扉页 & 目录对开（Hero Cover Spread） ========== */
+    .cover-left {
+      background:
+        radial-gradient(460px 320px at 20% 10%, rgba(229, 94, 24, 0.10), transparent 72%),
+        var(--paper);
+      /* 左侧装帧压痕 */
+      box-shadow: inset 18px 0 28px -18px rgba(38, 24, 10, 0.16);
     }
-    .sha-chip {
+    .edition-mark {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+    .edition-mark img {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      box-shadow: 0 8px 22px rgba(229, 94, 24, 0.28);
+    }
+    .edition-mark-text .t { font-family: var(--font-serif); font-size: 18px; font-weight: 700; display: block; line-height: 1.2; }
+    .edition-mark-text .s { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 4.8vw, 56px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      margin-bottom: 30px;
+    }
+
+    /* 真正的图书「目录」引导点线 */
+    .toc-box {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    .toc-caption {
+      font-family: var(--font-serif);
       font-size: 12px;
-      color: var(--text-sub);
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .toc-item:hover { color: var(--accent); transform: translateX(4px); }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--rule-strong);
+      transform: translateY(-3px);
+    }
+    .toc-num {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 扉页右页：插画图版式双机实拍 */
+    .cover-right {
+      background:
+        radial-gradient(420px 340px at 65% 50%, rgba(200, 155, 83, 0.12), transparent 72%),
+        var(--paper-tint);
+      align-items: center;
+      justify-content: center;
+    }
+    .plate-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0 8px;
+      min-height: 450px;
+    }
+    .plate-phone {
+      border-radius: 36px;
+      padding: 8px;
+      background: #1b1917;
+      box-shadow: 0 26px 56px rgba(24, 16, 8, 0.26), inset 0 0 0 1.5px rgba(255, 248, 236, 0.18);
+      transition: transform 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .plate-phone img { display: block; width: 100%; border-radius: 28px; }
+    .plate-phone.back {
+      width: 210px;
+      transform: translateX(34px) translateY(20px) rotate(5deg);
+      opacity: 0.94;
+    }
+    .plate-phone.front {
+      width: 242px;
+      position: relative;
+      z-index: 2;
+      transform: translateX(-26px) translateY(-8px) rotate(-2deg);
+    }
+    .plate-stage:hover .plate-phone.front { transform: translateX(-34px) translateY(-16px) rotate(-3deg); }
+    .plate-stage:hover .plate-phone.back { transform: translateX(46px) translateY(14px) rotate(7deg); }
+    .plate-caption {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ========== 卷一：3D 精装典藏书架 ========== */
+    .bookshelf-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 22px;
+      align-items: end;
+      padding: 22px 6px 20px;
+      perspective: 1200px;
+    }
+    .bookshelf-ledge {
+      height: 15px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(162, 126, 84, 0.24) 0%, rgba(112, 84, 52, 0.08) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 16px 32px rgba(42, 28, 12, 0.14);
+      margin-top: -10px;
+    }
+    .book-slot { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .book-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.68;
+      border-radius: 3px 10px 10px 3px;
+      padding: 15px 12px 13px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+      transform: rotateY(-8deg);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s;
+      box-shadow:
+        -6px 12px 22px rgba(18, 12, 6, 0.26),
+        3px 0 0 #ece5d8,
+        5px 1px 0 #d8cebe,
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .book-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 12px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.34), rgba(255,255,255,0.24) 28%, rgba(0,0,0,0.16) 56%, rgba(255,255,255,0.14) 78%, transparent);
+    }
+    .book-slot:hover .book-3d,
+    .book-slot.active .book-3d {
+      transform: translateY(-14px) rotateY(-18deg) scale(1.04);
+      box-shadow: -14px 24px 36px rgba(18, 12, 6, 0.34), 5px 0 0 #f4eee2, 8px 1px 0 #d9cfbe;
+    }
+    .book-rule { width: 18px; height: 2px; margin-bottom: 8px; border-radius: 2px; }
+    .book-title { font-family: var(--font-serif); font-size: 14px; font-weight: 700; line-height: 1.32; position: relative; z-index: 1; }
+    .book-author { font-size: 10.5px; opacity: 0.74; position: relative; z-index: 1; }
+    .book-art { position: absolute; right: -10px; bottom: 16px; width: 68px; height: 68px; opacity: 0.85; pointer-events: none; }
+    .book-meta-row {
+      width: 100%;
+      margin-top: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .badge-new { padding: 1.5px 8px; border-radius: 999px; background: #1b4272; color: #fff; font-size: 10px; font-weight: 600; }
+
+    /* ========== 卷二：真实摊开的双页案头试读 ========== */
+    .reader-left-page {
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      user-select: none;
+      min-height: 490px;
+    }
+    .page-ribbon-btn {
+      position: absolute;
+      top: 0;
+      right: 26px;
+      width: 24px;
+      height: 38px;
+      background: var(--ribbon);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1), opacity 0.25s;
+      z-index: 6;
+    }
+    .page-ribbon-btn.off { opacity: 0.22; transform: translateY(-14px); }
+    .page-ribbon-btn:hover { transform: translateY(2px); opacity: 1; }
+
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s;
+      z-index: 4;
+    }
+    .guide-overlay.on { opacity: 1; }
+    .guide-top, .guide-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.28);
+      transition: height 0.08s linear, top 0.08s linear;
+    }
+    .guide-top { top: 0; height: 155px; }
+    .guide-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 54px;
+      top: 155px;
+      border-top: 1px solid rgba(128, 128, 128, 0.28);
+      border-bottom: 1px solid rgba(128, 128, 128, 0.28);
+      transition: top 0.08s linear;
+    }
+    .guide-bottom { top: 209px; bottom: 0; }
+
+    .paper-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.60;
+      margin-bottom: 24px;
+      padding-right: 34px;
+    }
+    .paper-body { transition: opacity 0.2s, transform 0.28s cubic-bezier(.22,1,.36,1), font-size 0.22s; }
+    .paper-body.turning { opacity: 0.15; transform: translateX(-16px); }
+    .paper-body h4 { font-size: 1.3em; margin-bottom: 16px; }
+    .paper-body p { text-indent: 2em; line-height: 1.95; margin-bottom: 14px; }
+    .hl-mark { border-radius: 5px; padding: 1px 4px; transition: background-color 0.25s, border-bottom 0.25s; }
+
+    /* 书页右下角仿真卷角翻页折耳 */
+    .dog-ear-turn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 58px;
+      height: 58px;
+      z-index: 6;
+      background: linear-gradient(315deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.04) 48%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.25) 100%);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      transition: width 0.25s cubic-bezier(.22,1,.36,1), height 0.25s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+    .dog-ear-turn:hover { width: 76px; height: 76px; }
+
+    .paper-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      padding-right: 42px;
+      border-top: 1px solid rgba(128, 128, 128, 0.18);
+      font-size: 12.5px;
+      position: relative;
+      z-index: 5;
+    }
+    .turn-btns { display: flex; gap: 8px; }
+    .turn-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.14);
+      font-size: 12px;
+      font-weight: 600;
       transition: background 0.2s;
     }
-    .sha-chip:hover { background: var(--accent-soft); color: var(--accent); }
+    .turn-btn:hover { background: rgba(128, 128, 128, 0.24); }
 
-    /* ========== 3-Phone Hero Fan ========== */
-    .phone-fan {
+    /* 右页：排版工坊控制台 */
+    .ctrl-group { margin-bottom: 18px; }
+    .ctrl-label {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
+    }
+    .ctrl-row { display: flex; gap: 10px; align-items: center; }
+    .size-pill {
       display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: clamp(14px, 3vw, 34px);
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 10px 8px 0;
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      overflow: hidden;
     }
-    .phone-frame {
-      position: relative;
-      border-radius: 38px;
-      padding: 9px;
-      background: #1a1a1e;
-      box-shadow: var(--shadow-lg), inset 0 0 0 1.5px rgba(255, 255, 255, 0.18);
-      transition: transform 0.5s cubic-bezier(.22,1,.36,1);
-      flex: 0 1 268px;
+    .size-pill button { flex: 1; font-weight: 600; transition: background 0.2s; }
+    .size-pill button:hover { background: var(--accent-soft); }
+    .size-sep { width: 1px; background: var(--rule); margin: 10px 0; }
+    .guide-toggle-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s;
     }
-    .phone-frame.center {
-      flex: 0 1 296px;
-      transform: translateY(-18px);
-      z-index: 2;
-    }
-    .phone-frame.left { transform: rotate(-3.5deg) translateY(10px); }
-    .phone-frame.right { transform: rotate(3.5deg) translateY(10px); }
-    .phone-frame:hover { transform: translateY(-26px) scale(1.02) rotate(0deg); z-index: 4; }
-    .phone-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 30px;
-      background: #fff;
-    }
+    .guide-toggle-btn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-    /* ========== Interactive Showcase ========== */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 52px;
-      align-items: center;
-    }
-    .showcase-list {
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .theme-card {
+      height: 78px;
+      border-radius: 16px;
+      border: 2px solid transparent;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
+    .theme-card:hover { transform: translateY(-2px); }
+    .theme-card.active { border-color: var(--ink); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12); }
+    .theme-card .da { font-size: 21px; line-height: 1; }
+    .theme-card .xiao { font-size: 13.5px; line-height: 1; }
+    .theme-card .name { font-size: 11.5px; opacity: 0.84; }
+
+    .hl-swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .swatch:hover, .swatch.active { border-color: var(--ink); transform: scale(1.12); }
+
+    /* ========== 卷三：液态玻璃与动效对开 ========== */
+    .showcase-list { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
     .showcase-item {
       text-align: left;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: transparent;
+      padding: 13px 16px;
+      border-radius: 16px;
       border: 1px solid transparent;
-      transition: all 0.25s cubic-bezier(.22,1,.36,1);
+      transition: all 0.22s;
     }
-    .showcase-item:hover { background: var(--bg-card); border-color: var(--border); }
-    .showcase-item.active {
-      background: var(--bg-card);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .showcase-item h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
+    .showcase-item:hover { background: var(--paper-tint); }
+    .showcase-item.active { background: var(--paper-tint); border-color: var(--rule); }
+    .showcase-item h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 8px; }
+    .showcase-item .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); opacity: 0.35; transition: all 0.22s; }
+    .showcase-item.active .dot { background: var(--accent); opacity: 1; transform: scale(1.3); }
+    .showcase-item p { font-size: 13.5px; color: var(--ink-sub); padding-left: 15px; line-height: 1.55; }
+
+    .stage-right {
+      background: var(--paper-tint);
       align-items: center;
-      gap: 8px;
-    }
-    .showcase-item .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--text-muted);
-      opacity: 0.35;
-      transition: all 0.25s;
-    }
-    .showcase-item.active .dot { background: var(--accent); opacity: 1; transform: scale(1.25); }
-    .showcase-item p {
-      font-size: 14px;
-      color: var(--text-sub);
-      padding-left: 16px;
-    }
-    .showcase-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
     }
     .stage-phone {
-      width: min(312px, 84vw);
-      border-radius: 42px;
-      padding: 10px;
-      background: #1a1a1e;
-      box-shadow: var(--shadow-lg), inset 0 0 0 1.5px rgba(255,255,255,0.18);
+      width: min(296px, 82vw);
+      border-radius: 40px;
+      padding: 9px;
+      background: #1b1917;
+      box-shadow: 0 26px 60px rgba(24, 16, 8, 0.26), inset 0 0 0 1.5px rgba(255, 248, 236, 0.16);
     }
     .stage-screen {
       position: relative;
-      border-radius: 33px;
+      border-radius: 32px;
       overflow: hidden;
       aspect-ratio: 1080 / 2400;
       background: #000;
@@ -363,220 +695,127 @@
       object-fit: cover;
       opacity: 0;
       transform: scale(0.975);
-      transition: opacity 0.35s ease, transform 0.42s cubic-bezier(.22,1,.36,1);
+      transition: opacity 0.34s ease, transform 0.42s cubic-bezier(.22,1,.36,1);
     }
     .stage-screen img.visible { opacity: 1; transform: scale(1); }
-    .stage-caption {
-      margin-top: 16px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .stage-caption { margin-top: 16px; font-family: var(--font-serif); font-size: 13px; color: var(--ink-muted); text-align: center; max-width: 340px; }
 
-    /* ========== Interactive 6-Theme Reader Playground ========== */
-    .playground-wrap {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
-      align-items: stretch;
-    }
-    .paper-preview {
-      border-radius: var(--radius-xl);
-      padding: 36px 34px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.35s ease, color 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 360px;
-    }
-    .paper-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      opacity: 0.58;
-      margin-bottom: 22px;
-    }
-    .paper-body {
-      transition: font-size 0.25s ease, font-weight 0.25s ease;
-    }
-    .paper-body h4 {
-      font-size: 1.32em;
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .paper-body p {
-      text-indent: 2em;
-      line-height: 1.85;
-      margin-bottom: 12px;
-    }
-    .paper-footer {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      opacity: 0.55;
-      margin-top: 14px;
-    }
-    .theme-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .font-size-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .size-pill {
-      display: flex;
-      flex: 1;
-      height: 46px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .size-pill button {
-      flex: 1;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .size-pill button:hover { background: var(--accent-soft); }
-    .size-divider { width: 1px; background: var(--border); margin: 10px 0; }
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .theme-card {
-      height: 92px;
-      border-radius: 20px;
-      border: 2px solid transparent;
+    /* ========== 卷四：阅读节律与图版画廊 ========== */
+    .goal-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      text-align: center;
+      padding: 12px 0;
     }
-    .theme-card:hover { transform: translateY(-2px); }
-    .theme-card.active { border-color: var(--text); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
-    .theme-card .daxiao { display: flex; align-items: baseline; line-height: 1; }
-    .theme-card .da { font-size: 24px; }
-    .theme-card .xiao { font-size: 15px; }
-    .theme-card .name { font-size: 12.5px; opacity: 0.85; }
-
-    /* ========== Bento Grid ========== */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .arch-wrap { position: relative; width: 256px; height: 140px; margin: 8px auto 12px; }
+    .arch-wrap svg { width: 100%; height: 100%; overflow: visible; }
+    .arch-track { fill: none; stroke: var(--rule); stroke-width: 10; stroke-linecap: round; }
+    .arch-prog {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1);
     }
-    .bento-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
-    }
-    .bento-card:hover { transform: translateY(-4px); }
-    .bento-card.wide { grid-column: span 2; }
-    .bento-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .in .arch-prog { stroke-dashoffset: 56; }
+    .arch-center { position: absolute; inset: auto 0 6px; text-align: center; }
+    .arch-center .lbl { font-size: 12.5px; color: var(--ink-muted); }
+    .arch-center .time { font-size: 42px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.08; }
+    .arch-center .sub { font-size: 12px; color: var(--ink-sub); }
+    .mini-slots { display: flex; gap: 10px; margin-top: 14px; }
+    .mini-slot {
+      width: 40px;
+      height: 56px;
+      border-radius: 6px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      margin-bottom: 18px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink-muted);
     }
-    .bento-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .bento-card p { font-size: 14.5px; color: var(--text-sub); line-height: 1.65; }
+    .mini-slot.done {
+      background: linear-gradient(180deg, #f5f1e8, #e4dac6);
+      color: #2e261b;
+      font-weight: 700;
+      box-shadow: 0 5px 12px rgba(24, 16, 8, 0.12);
+    }
 
-    /* ========== Horizontal Screenshot Strip ========== */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .note-pill {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+    }
+    .note-pill h4 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .note-pill p { font-size: 13.5px; color: var(--ink-sub); line-height: 1.62; }
+
     .gallery-strip {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       overflow-x: auto;
-      padding: 12px 6px 26px;
+      padding: 20px 2px 10px;
       scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
     }
-    .gallery-card {
-      flex: 0 0 218px;
-      scroll-snap-align: center;
-      text-align: center;
-      cursor: zoom-in;
-    }
+    .gallery-card { flex: 0 0 184px; scroll-snap-align: center; text-align: center; cursor: zoom-in; }
     .gallery-card img {
       width: 100%;
-      border-radius: 26px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s;
+      border-radius: 22px;
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 22px rgba(24, 16, 8, 0.08);
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1);
     }
-    .gallery-card:hover img { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .gallery-card span {
-      display: block;
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
+    .gallery-card:hover img { transform: translateY(-6px); }
+    .gallery-card span { display: block; margin-top: 8px; font-family: var(--font-serif); font-size: 12.5px; color: var(--ink-sub); }
+
+    /* ========== 卷五：雕版藏书票 Ex Libris & 咖啡赞赏 ========== */
+    .exlibris-frame {
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+      background: var(--paper-tint);
+      text-align: center;
+    }
+    .exlibris-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .exlibris-latin {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      margin-bottom: 14px;
     }
 
-    /* ========== Download & Donate Split ========== */
-    .download-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 44px 36px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .spec-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin: 24px 0 28px;
-    }
-    .spec-box {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-    }
-    .spec-box .k { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
-    .spec-box .v { font-size: 15px; font-weight: 700; }
-
-    /* ========== Donate Coffee Card ========== */
     .donate-box {
-      border-radius: 28px;
+      border-radius: 24px;
       padding: 24px;
       color: #fff;
       text-align: center;
-      transition: background 0.35s ease;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
       background: linear-gradient(180deg, #07C160 0%, #059E4E 100%);
-      box-shadow: 0 20px 44px rgba(7, 193, 96, 0.25);
+      box-shadow: 0 18px 40px rgba(7, 193, 96, 0.24);
     }
     .donate-box.alipay {
       background: linear-gradient(180deg, #1677FF 0%, #0E5EDB 100%);
-      box-shadow: 0 20px 44px rgba(22, 119, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(22, 119, 255, 0.24);
     }
     .donate-tabs {
       display: inline-flex;
@@ -590,431 +829,659 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       transition: all 0.2s;
     }
-    .donate-tabs button.active {
-      background: #ffffff;
-      color: #1d1d1f;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
+    .donate-tabs button.active { background: #fff; color: #1d1d1f; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .donate-qr-frame {
-      width: 210px;
-      height: 210px;
+      width: 204px;
+      height: 204px;
       margin: 0 auto 14px;
-      border-radius: 22px;
+      border-radius: 20px;
       background: #fff;
       padding: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.18);
     }
-    .donate-qr-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      display: block;
-    }
-    .donate-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .donate-qr-frame img { width: 100%; height: 100%; border-radius: 10px; display: block; }
+    .donate-title { font-size: 16.5px; font-weight: 700; margin-bottom: 4px; }
     .donate-sub { font-size: 12.5px; opacity: 0.88; }
 
-    /* ========== Footer ========== */
-    footer {
-      padding: 48px 0 64px;
-      border-top: 1px solid var(--border);
+    /* 版权页 Colophon */
+    .colophon {
       text-align: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
+      padding: 26px 20px 10px;
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
+      font-size: 13px;
     }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 22px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .footer-links a:hover { color: var(--text); }
+    .colophon .orn { color: var(--gold); letter-spacing: 0.45em; margin-bottom: 10px; font-size: 16px; }
+    .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--font-sans); }
+    .footer-links a:hover { color: var(--ink); }
 
-    /* ========== Lightbox ========== */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(16px);
+      background: rgba(14, 12, 10, 0.80);
+      backdrop-filter: blur(18px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s;
     }
     .lightbox.open { opacity: 1; pointer-events: auto; }
-    .lightbox img {
-      max-height: 88vh;
-      max-width: 92vw;
-      border-radius: 28px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-    }
+    .lightbox img { max-height: 88vh; max-width: 92vw; border-radius: 28px; box-shadow: 0 28px 80px rgba(0,0,0,0.55); }
 
-    /* ========== Reveal Animation ========== */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(.22,1,.36,1); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(.22,1,.36,1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .showcase-grid, .playground-wrap, .download-card { grid-template-columns: 1fr; }
-      .bento-grid { grid-template-columns: 1fr; }
-      .bento-card.wide { grid-column: span 1; }
-      .phone-frame.left, .phone-frame.right { display: none; }
-      .phone-frame.center { transform: none; }
-      section { padding: 68px 0; }
-      .download-card { padding: 28px 22px; }
+    @media (max-width: 960px) {
+      .nav-links, .silk-ribbon { display: none; }
+      .book-spread { grid-template-columns: 1fr; }
+      .book-spread::after { display: none; }
+      .page-leaf, .page-single { padding: 34px 24px 36px; }
+      .bookshelf-row { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .plate-phone.back { display: none; }
+      .plate-phone.front { transform: none; width: 250px; }
+      .plate-stage { min-height: auto; }
+    }
+    @media (max-width: 540px) {
+      .edition-wrap { padding: 78px 12px 0; gap: 22px; }
+      .bookshelf-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Floating Liquid Glass Navbar -->
+  <!-- 右上角实体红丝带书签（随滚动翻页实时显示当前第几卷） -->
+  <button class="silk-ribbon" id="silkRibbon" title="点击回到扉页">扉</button>
+
+  <!-- 悬浮液态玻璃胶囊导航 -->
   <div class="nav-wrap">
     <nav class="nav-pill" aria-label="主导航">
       <a href="#top" class="nav-brand">
-        <img src="images/icon.svg" alt="图书 Folio Books 图标" />
+        <img src="images/icon.svg" alt="图书 Folio Books" />
         <span>图书 · Folio Books</span>
       </a>
       <div class="nav-links">
-        <a href="#showcase">交互与动效</a>
-        <a href="#themes">六大主题</a>
-        <a href="#features">核心特性</a>
-        <a href="#download">下载安装包</a>
-        <a href="#coffee">请喝咖啡</a>
+        <a href="#shelf">典藏书架</a>
+        <a href="#desk">案头试读</a>
+        <a href="#showcase">光影动效</a>
+        <a href="#rhythm">阅读节律</a>
+        <a href="#exlibris">藏书票</a>
       </div>
-      <a class="nav-cta" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">下载 v1.0.0</a>
+      <a class="nav-cta" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">立即下载</a>
     </nav>
   </div>
 
-  <!-- Hero -->
-  <header id="top" class="hero">
-    <div class="container">
-      <img class="hero-app-icon" src="images/icon.svg" alt="图书 Folio Books" />
-      <div class="eyebrow">Android 原生 · iOS 26 液态玻璃 · 纯本地离线</div>
-      <h1>阅读，本该如此纯粹。</h1>
-      <p class="hero-sub">
-        1:1 匠心复刻 Apple Books iOS 26 体验的原生安卓电子书阅读器。
-        内置 EPUB / PDF / TXT 全格式精排、硬件级 Liquid Glass 实时光学折射与丝滑弹簧微动效，零联网权限、零广告、零追踪。
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          立即下载 Android APK
-        </a>
-        <a class="btn-secondary" href="https://github.com/cndichengyu/folio-books/releases/tag/v1.0.0" target="_blank" rel="noopener">
-          GitHub Releases 发布页 ↗
-        </a>
-      </div>
-      <div class="hero-meta">
-        <span>v1.0.0 正式版</span>
-        <span>·</span>
-        <span>27.7 MB</span>
-        <span>·</span>
-        <span>Android 8.0+（13+ 开启完整实时液态玻璃）</span>
-        <button class="sha-chip" id="copyShaBtn" title="点击复制完整 SHA-256">
-          SHA-256: 74a5f8…816c56
-        </button>
-      </div>
+  <!-- 整站以一册摊开的精装典藏书展开 -->
+  <main class="edition-wrap">
 
-      <div class="phone-fan">
-        <div class="phone-frame left">
-          <img src="images/home.png" alt="主页与阅读目标" />
-        </div>
-        <div class="phone-frame center">
-          <img src="images/library.png" alt="精装书库双列书架" />
-        </div>
-        <div class="phone-frame right">
-          <img src="images/reader.png" alt="沉浸式阅读器" />
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Interactive Motion & UI Showcase -->
-  <section id="showcase" class="section-soft">
-    <div class="container reveal">
-      <div class="section-head">
-        <div class="eyebrow">iOS 26 级交互复刻</div>
-        <h2>每一帧动效，都向原生致敬</h2>
-        <p>不是简单贴皮，而是从底层重新打磨的光学折射着色器、果冻弹簧物理与单容器连续形变架构。</p>
-      </div>
-
-      <div class="showcase-grid">
-        <div class="showcase-list" id="showcaseList">
-          <button class="showcase-item active" data-img="images/glass_menu.png" data-cap="窗口内真实硬件模糊 + AGSL 光学折射，多彩书封从玻璃下方柔和透出">
-            <h3><span class="dot"></span>液态玻璃折射绽放菜单</h3>
-            <p>点按右上角「•••」，菜单从圆形按钮原地绽放并伴随光学焦距由虚转实，实时折射底层精装书封色彩。</p>
-          </button>
-          <button class="showcase-item" data-img="images/corner_menu.png" data-cap="右下角「•••」平滑展开纸张同色磨砂浮层，支持一键开启可拖拽导读线">
-            <h3><span class="dot"></span>单容器连续液态形变</h3>
-            <p>阅读器右下角「•••」→ 快捷菜单 → 悬浮「主题与设置」大卡 → 全高「自定义主题」页全程同一容器连续弹簧变形。</p>
-          </button>
-          <button class="showcase-item" data-img="images/themes.png" data-cap="纸张同色系大圆角悬浮卡，实时切换字号、翻页动画、亮度与六大官方主题">
-            <h3><span class="dot"></span>悬浮「主题与设置」面板</h3>
-            <p>与当前阅读纸张色调自然融为一体，调节字号、亮度与 6 套预设主题零延迟实时重排。</p>
-          </button>
-          <button class="showcase-item" data-img="images/customize.png" data-cap="展开全高「自定义主题」时底层书页优雅向后微缩并呈现圆角层叠">
-            <h3><span class="dot"></span>全高模态缩放与实时预览</h3>
-            <p>字体、粗体、行距、字距、左右边距与两端对齐均实时反映在上方书页预览区，随时一键还原主题。</p>
-          </button>
-          <button class="showcase-item" data-img="images/collections.png" data-cap="「藏书」全高圆角弹窗支持下拉阻尼关闭与底层书库缩放联动">
-            <h3><span class="dot"></span>藏书管理与果冻透镜标签栏</h3>
-            <p>按住底部液态玻璃标签栏左右拖动，透镜指示囊随手指弹性拉伸滑行；智能与自定义藏书井然有序。</p>
-          </button>
-          <button class="showcase-item" data-img="images/toc.png" data-cap="「目录」一站式管理章节页码、红丝带书签与五色荧光笔高亮笔记">
-            <h3><span class="dot"></span>全书精准页码目录与标注</h3>
-            <p>支持章节实时全书页码定位、长按五色荧光笔高亮、读书笔记与精美出版级书摘长图分享。</p>
-          </button>
-        </div>
-
-        <div class="showcase-stage">
-          <div class="stage-phone">
-            <div class="stage-screen" id="stageScreen">
-              <img src="images/glass_menu.png" class="visible" alt="液态玻璃折射菜单" />
-              <img src="images/corner_menu.png" alt="阅读器快捷菜单" />
-              <img src="images/themes.png" alt="主题与设置" />
-              <img src="images/customize.png" alt="自定义主题" />
-              <img src="images/collections.png" alt="藏书弹窗" />
-              <img src="images/toc.png" alt="全书目录" />
+    <!-- ==================== 扉页与目录对开 ==================== -->
+    <article id="top" class="book-sheet" data-vol="扉">
+      <div class="book-spread">
+        <!-- 左页：扉页书名 + 卷次目录 -->
+        <div class="page-leaf cover-left">
+          <div>
+            <div class="running-head">
+              <span>FOLIO BOOKS</span>
+              <span>扉页 · 序言</span>
+            </div>
+            <div class="edition-mark">
+              <img src="images/icon.svg" alt="图书 Folio Books 图标" />
+              <div class="edition-mark-text">
+                <span class="t">图书 · Folio Books</span>
+                <span class="s">POCKET EDITION</span>
+              </div>
+            </div>
+            <h1 class="hero-title">一纸温润，<br/><em>万卷随行。</em></h1>
+            <p class="book-lead">
+              把纸质书的克制与阅读的仪式感装进口袋。支持 EPUB、PDF 与 TXT 本地精排，通透液态玻璃与温润纸色相得益彰，静谧离线，无广告打扰。
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                立即下载
+              </a>
+              <a class="btn-secondary" href="#desk">翻开案头试读</a>
             </div>
           </div>
-          <div class="stage-caption" id="stageCaption">窗口内真实硬件模糊 + AGSL 光学折射，多彩书封从玻璃下方柔和透出</div>
+
+          <!-- 实体图书目录 -->
+          <div class="toc-box">
+            <div class="toc-caption">目 录 · CONTENTS</div>
+            <a class="toc-item" href="#shelf"><span>卷一 · 典藏精装书架</span><span class="toc-dots"></span><span class="toc-num">01</span></a>
+            <a class="toc-item" href="#desk"><span>卷二 · 案头翻阅与纸张主题</span><span class="toc-dots"></span><span class="toc-num">02</span></a>
+            <a class="toc-item" href="#showcase"><span>卷三 · 液态玻璃与微动效</span><span class="toc-dots"></span><span class="toc-num">03</span></a>
+            <a class="toc-item" href="#rhythm"><span>卷四 · 阅读节律与图版画廊</span><span class="toc-dots"></span><span class="toc-num">04</span></a>
+            <a class="toc-item" href="#exlibris"><span>卷五 · 藏书票与请喝咖啡</span><span class="toc-dots"></span><span class="toc-num">05</span></a>
+          </div>
+        </div>
+
+        <!-- 右页：书页插图版式双机实拍 -->
+        <div class="page-leaf cover-right">
+          <div class="running-head" style="width:100%;">
+            <span>图版 · PLATE I</span>
+            <span>书库与沉浸页</span>
+          </div>
+          <div class="plate-stage">
+            <div class="plate-phone front"><img src="images/library.png" alt="双列精装书库" /></div>
+            <div class="plate-phone back"><img src="images/reader.png" alt="沉浸式阅读页" /></div>
+          </div>
+          <div class="plate-caption">实体书脊光影与温润纸色，在掌间自然呈现</div>
         </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- Interactive 6-Theme Reader Playground -->
-  <section id="themes">
-    <div class="container reveal">
-      <div class="section-head">
-        <div class="eyebrow">在线试读体验</div>
-        <h2>六大中文主题，昼夜皆护眼</h2>
-        <p>在网页里直接点选 原始 / 安静 / 纸张 / 粗体 / 平静 / 专注，感受与真机一致的纸张色温与排版韵律。</p>
+    <!-- ==================== 卷一：3D 典藏精装书架 ==================== -->
+    <article id="shelf" class="book-sheet reveal" data-vol="一">
+      <div class="page-single">
+        <div class="running-head">
+          <span>卷一 · 典藏书架</span>
+          <span>THE BOOKSHELF</span>
+        </div>
+        <div style="max-width:640px;">
+          <div class="chapter-kicker">卷一</div>
+          <h2 class="book-h2">每一本书，都值得被郑重安放</h2>
+          <p class="book-lead">
+            还原实体书脊折痕、纸页厚度与柔和投影。点按下方书架上的任意一册，立即在下一页的案头摊开翻阅。
+          </p>
+        </div>
+
+        <div class="bookshelf-row">
+          <div class="book-slot active" data-book="0">
+            <div class="book-3d" style="background:linear-gradient(180deg,#14284B,#0A1429);color:#FFF8E8;">
+              <div><div class="book-rule" style="background:#F6C65B;"></div><div class="book-title">小王子</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><circle cx="44" cy="42" r="14" fill="#F6C65B"/><ellipse cx="44" cy="42" rx="34" ry="8" fill="none" stroke="#F6C65B" stroke-opacity="0.7" stroke-width="1.8" transform="rotate(-16 44 42)"/></svg>
+              <div class="book-author">圣埃克苏佩里</div>
+            </div>
+            <div class="book-meta-row"><span>46%</span><span>EPUB</span></div>
+          </div>
+
+          <div class="book-slot" data-book="1">
+            <div class="book-3d" style="background:linear-gradient(180deg,#1D4438,#102A22);color:#F5F1E6;">
+              <div><div class="book-rule" style="background:#D7B673;"></div><div class="book-title">瓦尔登湖</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><circle cx="44" cy="44" r="24" fill="none" stroke="#D7B673" stroke-opacity="0.45" stroke-width="1.4"/><circle cx="44" cy="44" r="15" fill="none" stroke="#D7B673" stroke-opacity="0.65" stroke-width="1.4"/><circle cx="44" cy="44" r="7" fill="#D7B673" fill-opacity="0.32"/></svg>
+              <div class="book-author">亨利·戴维·梭罗</div>
+            </div>
+            <div class="book-meta-row"><span>42%</span><span>EPUB</span></div>
+          </div>
+
+          <div class="book-slot" data-book="2">
+            <div class="book-3d" style="background:linear-gradient(180deg,#F5F1E8,#E7DFCF);color:#221F1C;">
+              <div><div class="book-rule" style="background:#9F3A2B;"></div><div class="book-title">道德经</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><rect x="44" y="34" width="18" height="18" fill="#9F3A2B"/><rect x="48" y="38" width="10" height="10" fill="none" stroke="#F5F1E8" stroke-width="1.5"/></svg>
+              <div class="book-author">老子</div>
+            </div>
+            <div class="book-meta-row"><span>已读完</span><span>EPUB</span></div>
+          </div>
+
+          <div class="book-slot" data-book="3">
+            <div class="book-3d" style="background:linear-gradient(180deg,#8C251C,#5A140F);color:#FFF6E5;">
+              <div><div class="book-rule" style="background:#EBC97B;"></div><div class="book-title">唐宋诗词雅集</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><polygon points="44,18 64,42 44,66 24,42" fill="none" stroke="#EBC97B" stroke-opacity="0.7" stroke-width="1.6"/></svg>
+              <div class="book-author">经典选编</div>
+            </div>
+            <div class="book-meta-row"><span class="badge-new">新增</span><span>EPUB</span></div>
+          </div>
+
+          <div class="book-slot" data-book="0">
+            <div class="book-3d" style="background:linear-gradient(180deg,#25354A,#172130);color:#F9F4EA;">
+              <div><div class="book-rule" style="background:#E2B87A;"></div><div class="book-title">Pride and Prejudice</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><circle cx="44" cy="42" r="20" fill="none" stroke="#E2B87A" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="4 4"/></svg>
+              <div class="book-author">Jane Austen</div>
+            </div>
+            <div class="book-meta-row"><span>92%</span><span>EPUB</span></div>
+          </div>
+
+          <div class="book-slot" data-book="1">
+            <div class="book-3d" style="background:linear-gradient(180deg,#2A2A2E,#141416);color:#FFFFFF;">
+              <div><div class="book-rule" style="background:#FF7A00;"></div><div class="book-title">平面排版与阅读设计</div></div>
+              <svg class="book-art" viewBox="0 0 80 80"><circle cx="48" cy="46" r="18" fill="#FF7A00" fill-opacity="0.9"/><circle cx="34" cy="52" r="13" fill="#FFFFFF" fill-opacity="0.16"/></svg>
+              <div class="book-author">Folio 设计实验室</div>
+            </div>
+            <div class="book-meta-row"><span>25%</span><span>PDF</span></div>
+          </div>
+        </div>
+        <div class="bookshelf-ledge"></div>
+
+        <div class="folio-foot">
+          <span>支持导入任意本地 EPUB · PDF · TXT</span>
+          <span>— 01 —</span>
+        </div>
       </div>
+    </article>
 
-      <div class="playground-wrap">
-        <div class="paper-preview" id="paperPreview" style="background:#F0E3C8;color:#2E261B;">
+    <!-- ==================== 卷二：真实摊开双页 · 案头试读 ==================== -->
+    <article id="desk" class="book-sheet reveal" data-vol="二">
+      <div class="book-spread">
+        <!-- 左页：真实可交互书页（支持换书、导读线跟随、红丝带书签、五色荧光笔、右下角卷角翻页） -->
+        <div class="page-leaf reader-left-page" id="paperPreview" style="background:#F0E3C8;color:#2E261B;">
+          <button class="page-ribbon-btn" id="pageRibbonBtn" title="点击夹入或收起红丝带书签"></button>
+          <div class="guide-overlay" id="guideOverlay">
+            <div class="guide-top" id="guideTop"></div>
+            <div class="guide-band" id="guideBand"></div>
+            <div class="guide-bottom" id="guideBottom"></div>
+          </div>
+          <button class="dog-ear-turn" id="dogEarBtn" title="点击轻翻下一页"></button>
+
           <div>
-            <div class="paper-header">
-              <span>小王子</span>
-              <span>本章还剩 1 页</span>
+            <div class="paper-top">
+              <span id="paperBookName">小王子</span>
+              <span id="paperRemain">本章还剩 2 页</span>
             </div>
             <div class="paper-body" id="paperBody" style="font-size:17px;font-family:var(--font-serif);">
-              <h4>第三章 · B-612 号小行星</h4>
-              <p>我花了很长时间才弄清楚他是从哪里来的。小王子向我提了许多问题，可对于我提出的问题，他似乎从来听不见。只是从他不经意流露出的只言片语中，我才渐渐明白了一切。</p>
-              <p>我有充分的理由相信，小王子来自那颗被称为 B-612 的小行星。只有用心灵才能看得清事物，真正重要的东西，是眼睛看不见的。</p>
+              <h4 id="paperHeading">第三章 · B-612 号小行星</h4>
+              <p id="paperP1">我花了很长时间才弄清楚他是从哪里来的。小王子向我提了许多问题，可对于我提出的问题，他似乎从来听不见。只是从他不经意流露出的只言片语中，我才渐渐明白了一切。</p>
+              <p id="paperP2">我有充分的理由相信，小王子来自那颗被称为 B-612 的小行星。<span class="hl-mark" id="hlMark" style="background:rgba(255,212,38,0.42);">只有用心灵才能看得清事物，真正重要的东西，是眼睛看不见的。</span></p>
             </div>
           </div>
-          <div class="paper-footer">
-            <span>5 / 12 页</span>
-            <span>46%</span>
+
+          <div class="paper-foot">
+            <span id="paperPageNum">5 / 12 页 · 46%</span>
+            <div class="turn-btns">
+              <button class="turn-btn" id="prevPageBtn">‹ 上一卷</button>
+              <button class="turn-btn" id="nextPageBtn">下一卷 ›</button>
+            </div>
           </div>
         </div>
 
-        <div class="theme-panel">
+        <!-- 右页：纸张与排版工坊 -->
+        <div class="page-leaf">
           <div>
-            <div style="font-size:15px;font-weight:700;margin-bottom:12px;">字号与纸张主题</div>
-            <div class="font-size-bar">
-              <div class="size-pill">
-                <button id="fontDec" style="font-size:15px;">小</button>
-                <div class="size-divider"></div>
-                <button id="fontInc" style="font-size:20px;">大</button>
+            <div class="running-head">
+              <span>卷二 · 案头试读</span>
+              <span>TYPOGRAPHY</span>
+            </div>
+            <h2 class="book-h2" style="font-size:clamp(24px,2.8vw,32px);">纸色、字韵与光影，皆由你定</h2>
+            <p class="book-lead" style="margin-bottom:22px;">
+              在右侧直接调节左页的六大中文主题、字号、五色荧光笔，或打开「导读线」移动光标体验聚光阅读。
+            </p>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">字号与导读聚焦</div>
+              <div class="ctrl-row">
+                <div class="size-pill">
+                  <button id="fontDec" style="font-size:15px;">小</button>
+                  <div class="size-sep"></div>
+                  <button id="fontInc" style="font-size:20px;">大</button>
+                </div>
+                <button class="guide-toggle-btn" id="guideToggleBtn">导读线：关</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">六大精选纸张主题</div>
+              <div class="theme-grid">
+                <button class="theme-card" data-bg="#FFFFFF" data-fg="#1C1C1E" data-font="sans" data-weight="400" style="background:#FFFFFF;color:#1C1C1E;">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">原始</span>
+                </button>
+                <button class="theme-card" data-bg="#424246" data-fg="#E5E5EA" data-font="sans" data-weight="400" style="background:#424246;color:#E5E5EA;">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">安静</span>
+                </button>
+                <button class="theme-card" data-bg="#EFEFF2" data-fg="#1C1C1E" data-font="serif" data-weight="400" style="background:#EFEFF2;color:#1C1C1E;font-family:var(--font-serif);">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">纸张</span>
+                </button>
+                <button class="theme-card" data-bg="#FFFFFF" data-fg="#000000" data-font="sans" data-weight="700" style="background:#FFFFFF;color:#000000;font-weight:700;">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">粗体</span>
+                </button>
+                <button class="theme-card active" data-bg="#F0E3C8" data-fg="#2E261B" data-font="serif" data-weight="400" style="background:#F0E3C8;color:#2E261B;font-family:var(--font-serif);">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">平静</span>
+                </button>
+                <button class="theme-card" data-bg="#FAF8F5" data-fg="#18181A" data-font="sans" data-weight="500" style="background:#FAF8F5;color:#18181A;">
+                  <div><span class="da">大</span><span class="xiao">小</span></div><span class="name">专注</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ctrl-group" style="margin-bottom:0;">
+              <div class="ctrl-label">荧光笔与下划线批注</div>
+              <div class="hl-swatches" id="hlSwatches">
+                <button class="swatch active" data-bg="rgba(255,212,38,0.42)" data-ul="none" style="background:#FFD426;" title="暖黄"></button>
+                <button class="swatch" data-bg="rgba(112,214,132,0.38)" data-ul="none" style="background:#52C468;" title="森绿"></button>
+                <button class="swatch" data-bg="rgba(100,180,255,0.36)" data-ul="none" style="background:#54A8FF;" title="晴蓝"></button>
+                <button class="swatch" data-bg="rgba(255,140,178,0.38)" data-ul="none" style="background:#FF78A8;" title="樱粉"></button>
+                <button class="swatch" data-bg="rgba(196,154,255,0.38)" data-ul="none" style="background:#B488FF;" title="浅紫"></button>
+                <button class="swatch" data-bg="transparent" data-ul="2.5px solid #E5484D" style="background:transparent;border:1.5px solid #E5484D;color:#E5484D;" title="红色下划线">U</button>
               </div>
             </div>
           </div>
 
-          <div class="theme-grid" id="themeGrid">
-            <button class="theme-card" data-bg="#FFFFFF" data-fg="#1C1C1E" data-font="sans" data-weight="400" style="background:#FFFFFF;color:#1C1C1E;">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">原始</span>
-            </button>
-            <button class="theme-card" data-bg="#424246" data-fg="#E5E5EA" data-font="sans" data-weight="400" style="background:#424246;color:#E5E5EA;">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">安静</span>
-            </button>
-            <button class="theme-card" data-bg="#EFEFF2" data-fg="#1C1C1E" data-font="serif" data-weight="400" style="background:#EFEFF2;color:#1C1C1E;font-family:var(--font-serif);">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">纸张</span>
-            </button>
-            <button class="theme-card" data-bg="#FFFFFF" data-fg="#000000" data-font="sans" data-weight="700" style="background:#FFFFFF;color:#000000;font-weight:700;">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">粗体</span>
-            </button>
-            <button class="theme-card active" data-bg="#F0E3C8" data-fg="#2E261B" data-font="serif" data-weight="400" style="background:#F0E3C8;color:#2E261B;font-family:var(--font-serif);">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">平静</span>
-            </button>
-            <button class="theme-card" data-bg="#FAF8F5" data-fg="#18181A" data-font="sans" data-weight="500" style="background:#FAF8F5;color:#18181A;">
-              <span class="daxiao"><span class="da">大</span><span class="xiao">小</span></span>
-              <span class="name">专注</span>
-            </button>
+          <div class="folio-foot">
+            <span>点按左页右下卷角即可翻阅下一卷</span>
+            <span>— 02 —</span>
           </div>
-
-          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">
-            支持一键切换深浅外观（◐）与系统深色模式自动护眼；内置 HarmonyOS Sans SC + Inter 可变字体与 Fluent Emoji 高清矢量表情。
-          </p>
         </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- Feature Bento -->
-  <section id="features" class="section-soft">
-    <div class="container reveal">
-      <div class="section-head">
-        <div class="eyebrow">硬核原生工程</div>
-        <h2>不止好看，更是为深度阅读而生</h2>
-        <p>纯 Kotlin + Jetpack Compose Foundation 原生打造，不依赖任何重型 WebView 壳子，冷启动仅约 350ms。</p>
-      </div>
+    <!-- ==================== 卷三：液态玻璃与微动效对开 ==================== -->
+    <article id="showcase" class="book-sheet reveal" data-vol="三">
+      <div class="book-spread">
+        <div class="page-leaf">
+          <div>
+            <div class="running-head">
+              <span>卷三 · 光影与动效</span>
+              <span>LIQUID GLASS</span>
+            </div>
+            <h2 class="book-h2" style="font-size:clamp(24px,2.8vw,34px);">指尖轻触，光影与纸页同频呼吸</h2>
+            <p class="book-lead">每一次展开、折射与回弹，都如翻动真实书页般自然克制。</p>
 
-      <div class="bento-grid">
-        <div class="bento-card wide">
-          <div class="bento-icon">✨</div>
-          <h3>Liquid Glass 光学与微动效引擎</h3>
-          <p>在 Android 13+ 上直接调度硬件级 RenderEffect 高斯模糊与自研 AGSL 实时光学折射着色器，呈现曲面棱边色散、落点扩散光波与果冻橡皮筋拉伸；配合书封原地缩放转场与单容器连续形变，手感媲美 iOS 26 原生系统。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">📚</div>
-          <h3>EPUB · PDF · TXT 全支持</h3>
-          <p>内置纯原生 EPUB 2/3 解析器、高清矢量 PdfRenderer（双指缩放 + 夜间反色）及自动识别 UTF-8 / UTF-16 / GB18030 的 TXT 智能分章引擎。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">📖</div>
-          <h3>仿真 3D 卷页与导读线</h3>
-          <p>基于精确逐行分页算法，支持仿真 3D 翻页卷曲、平移、淡入淡出与连续滚屏，内置可手指上下拖动的「导读线」聚光阅读模式。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">🖍️</div>
-          <h3>五色高亮 · 批注 · 书摘长图</h3>
-          <p>长按正文即弹出五色荧光笔与红色下划线浮条，随时记录读书笔记，一键生成出版级排版书摘卡片分享给朋友。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">🔒</div>
-          <h3>纯本地离线 · 零联网权限</h3>
-          <p>安装包完全不声明任何网络访问权限，全部图书、阅读目标计时、书签与批注均仅加密沉淀在本机 SQLite 中，永久属于你自己。</p>
-        </div>
-      </div>
-
-      <!-- Full Gallery Strip -->
-      <div style="margin-top:52px;">
-        <div style="font-size:14px;font-weight:600;color:var(--text-muted);margin-bottom:10px;text-align:center;">
-          全屏真机实拍画廊（点击任意截图放大预览）
-        </div>
-        <div class="gallery-strip">
-          <div class="gallery-card"><img src="images/home.png" alt="主页阅读目标" /><span>主页 · 阅读目标</span></div>
-          <div class="gallery-card"><img src="images/library.png" alt="书库书架" /><span>书库 · 双列精装</span></div>
-          <div class="gallery-card"><img src="images/glass_menu.png" alt="液态玻璃菜单" /><span>液态玻璃折射菜单</span></div>
-          <div class="gallery-card"><img src="images/collections.png" alt="藏书管理" /><span>藏书全高弹窗</span></div>
-          <div class="gallery-card"><img src="images/reader.png" alt="沉浸阅读器" /><span>沉浸式阅读页</span></div>
-          <div class="gallery-card"><img src="images/corner_menu.png" alt="快捷菜单" /><span>右下角快捷浮层</span></div>
-          <div class="gallery-card"><img src="images/themes.png" alt="主题与设置" /><span>悬浮主题与设置</span></div>
-          <div class="gallery-card"><img src="images/customize.png" alt="自定义主题" /><span>自定义排版预览</span></div>
-          <div class="gallery-card"><img src="images/toc.png" alt="目录与标注" /><span>目录 · 书签 · 高亮</span></div>
-          <div class="gallery-card"><img src="images/search.png" alt="全库搜索" /><span>全库极速搜索</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download & Donate Coffee -->
-  <section id="download">
-    <div class="container reveal">
-      <div class="download-card">
-        <div>
-          <div class="eyebrow">免费下载 · 闭源分发</div>
-          <h2 style="font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:12px;">
-            立即安装 图书 · Folio Books
-          </h2>
-          <p style="font-size:15.5px;color:var(--text-sub);">
-            开箱内置 5 本精美示例 EPUB 与 1 份矢量排版 PDF，也支持随时从手机本地一键导入你收藏的所有 EPUB / PDF / TXT 电子书。
-          </p>
-
-          <div class="spec-list">
-            <div class="spec-box"><div class="k">当前版本</div><div class="v">v1.0.0 正式版</div></div>
-            <div class="spec-box"><div class="k">安装包体积</div><div class="v">27.7 MB (R8 精简)</div></div>
-            <div class="spec-box"><div class="k">系统要求</div><div class="v">Android 8.0+ (API 26)</div></div>
-            <div class="spec-box"><div class="k">网络权限</div><div class="v">0 权限 · 纯本地离线</div></div>
+            <div class="showcase-list" id="showcaseList">
+              <button class="showcase-item active" data-img="images/glass_menu.png" data-cap="菜单从按钮原地绽放，书架上的多彩封面从玻璃下方柔和透出">
+                <h3><span class="dot"></span>液态玻璃折射绽放菜单</h3>
+                <p>点按书库右上角「•••」，磨砂菜单柔和绽放，底层精装封面的色彩如水波般隐约透射。</p>
+              </button>
+              <button class="showcase-item" data-img="images/corner_menu.png" data-cap="右下角「•••」平滑展开纸张同色浮层，随时开启导读线与共享书摘">
+                <h3><span class="dot"></span>一气呵成的连续形变</h3>
+                <p>从右下角「•••」→ 快捷浮层 → 悬浮「主题与设置」→ 全高「自定义主题」，全程同一容器顺滑舒展。</p>
+              </button>
+              <button class="showcase-item" data-img="images/themes.png" data-cap="纸张同色悬浮卡片，调字号、亮度与六大主题零延迟重排">
+                <h3><span class="dot"></span>纸张同色「主题与设置」</h3>
+                <p>悬浮圆角卡片与当前纸色自然相融，随手切换昼夜明暗与六套预设主题。</p>
+              </button>
+              <button class="showcase-item" data-img="images/customize.png" data-cap="展开「自定义主题」时，底层阅读页优雅向后微缩并呈现圆角层叠">
+                <h3><span class="dot"></span>所见即所得自定义排版</h3>
+                <p>字体、粗体、行距、字距、边距与两端对齐实时呈现在上方预览区。</p>
+              </button>
+              <button class="showcase-item" data-img="images/collections.png" data-cap="「藏书」全高圆角弹窗支持下拉关闭与底层书架微缩联动">
+                <h3><span class="dot"></span>藏书管理 & 书封原地展开</h3>
+                <p>点按书封即从书架原位展开成卷；按住底部三标签玻璃胶囊可横向拖拽切换页面。</p>
+              </button>
+              <button class="showcase-item" data-img="images/toc.png" data-cap="全书精准页码目录、红丝带书签与五色高亮标记一站定位">
+                <h3><span class="dot"></span>目录 · 书签 · 高亮标记</h3>
+                <p>章节全书页码一目了然，按荧光笔色彩整理你的每一条读书笔记。</p>
+              </button>
+            </div>
           </div>
 
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">
-              下载 folio-books-v1.0.0.apk
-            </a>
-            <a class="btn-secondary" href="https://github.com/cndichengyu/folio-books" target="_blank" rel="noopener">
-              GitHub 仓库
-            </a>
-          </div>
-          <div style="margin-top:14px;font-size:12px;color:var(--text-muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
-            SHA-256: 74a5f84b04c1998869b5b61e8021af9b2a6e82c0fbadb66c208d5ee3ab816c56
+          <div class="folio-foot">
+            <span>点击左侧条目切换右侧真机图版</span>
+            <span>— 03 —</span>
           </div>
         </div>
 
-        <!-- Coffee Support Box -->
-        <div id="coffee" class="donate-box" >
-          <div class="donate-tabs" id="donateTabs">
-            <button class="active" data-channel="wechat">微信支付</button>
-            <button data-channel="alipay">支付宝</button>
+        <div class="page-leaf stage-right">
+          <div class="running-head" style="width:100%;">
+            <span>图版 · PLATE II</span>
+            <span>真机实拍</span>
           </div>
-          <div class="donate-qr-frame">
-            <img id="donateQrImg" src="images/qr_wechat.png" alt="微信赞赏收款码" />
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="stage-phone">
+              <div class="stage-screen" id="stageScreen">
+                <img src="images/glass_menu.png" class="visible" alt="液态玻璃折射菜单" />
+                <img src="images/corner_menu.png" alt="阅读器快捷菜单" />
+                <img src="images/themes.png" alt="主题与设置" />
+                <img src="images/customize.png" alt="自定义主题" />
+                <img src="images/collections.png" alt="藏书弹窗" />
+                <img src="images/toc.png" alt="全书目录" />
+              </div>
+            </div>
+            <div class="stage-caption" id="stageCaption">菜单从按钮原地绽放，书架上的多彩封面从玻璃下方柔和透出</div>
           </div>
-          <div class="donate-title">请开发者喝杯咖啡 ☕</div>
-          <div class="donate-sub" id="donateHint">免费无广告 · 微信扫一扫随心支持持续打磨</div>
+          <div style="height:10px;"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <footer>
-    <div class="container">
+    <!-- ==================== 卷四：阅读节律与图版画廊 ==================== -->
+    <article id="rhythm" class="book-sheet reveal" data-vol="四">
+      <div class="book-spread">
+        <!-- 左页：阅读目标半圆拱形 + 年度书位 -->
+        <div class="page-leaf" style="justify-content:space-between;">
+          <div>
+            <div class="running-head">
+              <span>卷四 · 阅读节律</span>
+              <span>READING GOALS</span>
+            </div>
+            <div class="goal-center">
+              <h2 class="book-h2" style="font-size:clamp(24px,2.8vw,32px);margin-bottom:8px;">静水流深的每日仪式</h2>
+              <p class="book-lead" style="max-width:360px;font-size:14.5px;margin-bottom:14px;">
+                没有喧闹的打卡榜单，只有安静记录每一分钟的半圆弧线与属于自己的年度书位墙。
+              </p>
+
+              <div class="arch-wrap">
+                <svg viewBox="0 0 240 130">
+                  <path class="arch-track" d="M 20 120 A 100 100 0 0 1 220 120" />
+                  <path class="arch-prog" d="M 20 120 A 100 100 0 0 1 220 120" />
+                </svg>
+                <div class="arch-center">
+                  <div class="lbl">今日阅读进度</div>
+                  <div class="time">12:30</div>
+                  <div class="sub">(目标 15 分钟)</div>
+                </div>
+              </div>
+
+              <div style="font-family:var(--font-serif);font-size:13.5px;color:var(--ink-sub);margin-top:6px;">今年读过的图书</div>
+              <div class="mini-slots">
+                <div class="mini-slot done">道</div>
+                <div class="mini-slot">2</div>
+                <div class="mini-slot">3</div>
+                <div class="mini-slot">4</div>
+                <div class="mini-slot">5</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="folio-foot">
+            <span>翻开书页即开始计时</span>
+            <span>— 04 —</span>
+          </div>
+        </div>
+
+        <!-- 右页：四项阅读本心 + 全套真机图版画廊 -->
+        <div class="page-leaf">
+          <div>
+            <div class="running-head">
+              <span>纸墨本心</span>
+              <span>CRAFT</span>
+            </div>
+            <div class="notes-grid">
+              <div class="note-pill">
+                <h4>EPUB · PDF · TXT</h4>
+                <p>精排电子书、双指缩放高清 PDF 与长篇中文 TXT 自动分章，一本好书不被格式束缚。</p>
+              </div>
+              <div class="note-pill">
+                <h4>仿真 3D 卷页</h4>
+                <p>纸张卷曲、平移、淡入淡出与连续滚屏四种翻页手感，怎么舒服怎么翻。</p>
+              </div>
+              <div class="note-pill">
+                <h4>荧光笔与书摘卡</h4>
+                <p>长按标记灵感句子、写下批注，一键生成优雅出版级书摘长图分享给挚友。</p>
+              </div>
+              <div class="note-pill">
+                <h4>纯粹本地离线</h4>
+                <p>无需登录、没有广告弹窗，你的全部藏书、进度与笔记始终安静留在本机。</p>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;">
+              <div class="ctrl-label" style="margin-bottom:4px;">全卷实拍图版（点击放大）</div>
+              <div class="gallery-strip">
+                <div class="gallery-card"><img src="images/home.png" alt="主页阅读目标" /><span>主页 · 阅读目标</span></div>
+                <div class="gallery-card"><img src="images/library.png" alt="双列精装书库" /><span>书库 · 双列精装</span></div>
+                <div class="gallery-card"><img src="images/glass_menu.png" alt="液态玻璃菜单" /><span>液态玻璃菜单</span></div>
+                <div class="gallery-card"><img src="images/collections.png" alt="藏书弹窗" /><span>藏书弹窗</span></div>
+                <div class="gallery-card"><img src="images/reader.png" alt="沉浸阅读" /><span>沉浸式阅读</span></div>
+                <div class="gallery-card"><img src="images/themes.png" alt="主题与设置" /><span>主题与设置</span></div>
+                <div class="gallery-card"><img src="images/customize.png" alt="自定义主题" /><span>自定义主题</span></div>
+                <div class="gallery-card"><img src="images/toc.png" alt="目录书签" /><span>目录与标注</span></div>
+                <div class="gallery-card"><img src="images/search.png" alt="全库搜索" /><span>全库搜索</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 卷五：雕版藏书票 Ex Libris & 请喝咖啡 ==================== -->
+    <article id="exlibris" class="book-sheet reveal" data-vol="五">
+      <div class="book-spread">
+        <div class="page-leaf" style="justify-content:center;">
+          <div class="exlibris-frame">
+            <div class="exlibris-latin">EX LIBRIS · FOLIO BOOKS</div>
+            <img src="images/icon.svg" alt="图书 Folio Books" style="width:58px;height:58px;border-radius:15px;margin:0 auto 16px;display:block;box-shadow:0 10px 24px rgba(229,94,24,0.26);" />
+            <h2 class="book-h2" style="font-size:clamp(24px,3vw,34px);margin-bottom:10px;">将这册书库，收入掌间</h2>
+            <p class="book-lead" style="font-size:15px;margin-bottom:24px;">
+              开箱附赠数部精排经典，也随时欢迎安放你私藏的每一本好书。纯粹离线，免费使用。
+            </p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.0/folio-books-v1.0.0.apk">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                立即下载 Android 版
+              </a>
+              <a class="btn-secondary" href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">
+                全部版本 ↗
+              </a>
+            </div>
+          </div>
+          <div class="folio-foot">
+            <span>藏书票 · 珍藏版</span>
+            <span>— 05 —</span>
+          </div>
+        </div>
+
+        <div class="page-leaf" style="justify-content:center;background:var(--paper-tint);">
+          <div id="coffee" class="donate-box">
+            <div class="donate-tabs" id="donateTabs">
+              <button class="active" data-channel="wechat">微信支付</button>
+              <button data-channel="alipay">支付宝</button>
+            </div>
+            <div class="donate-qr-frame">
+              <img id="donateQrImg" src="images/qr_wechat.png" alt="微信赞赏收款码" />
+            </div>
+            <div class="donate-title">请开发者喝杯咖啡 ☕</div>
+            <div class="donate-sub" id="donateHint">免费无广告 · 微信扫一扫随心支持持续打磨</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 版权页 Colophon -->
+    <footer class="colophon">
+      <div class="orn">❖ ❖ ❖</div>
       <div class="footer-links">
         <a href="https://github.com/cndichengyu/folio-books" target="_blank" rel="noopener">GitHub 项目页</a>
-        <a href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">历史版本与安装包</a>
+        <a href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">版本下载</a>
         <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">同系列作品：备忘录 Memo Notes</a>
       </div>
-      <p>图书 · Folio Books — 面向 Android 用户的极简离线阅读体验。本项目仅公开发布安装包与文档，不开放源码。</p>
-    </div>
-  </footer>
+      <p>图书 · Folio Books — 致敬纸页与静心阅读。</p>
+    </footer>
 
-  <!-- Lightbox Modal -->
+  </main>
+
+  <!-- 画廊放大灯箱 -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <img id="lightboxImg" src="" alt="放大预览" />
   </div>
 
   <script>
-    // 1. Copy SHA-256
-    const fullSha = "74a5f84b04c1998869b5b61e8021af9b2a6e82c0fbadb66c208d5ee3ab816c56";
-    const shaBtn = document.getElementById("copyShaBtn");
-    shaBtn.addEventListener("click", () => {
-      navigator.clipboard?.writeText(fullSha);
-      shaBtn.textContent = "✓ 已复制完整 SHA-256";
-      setTimeout(() => (shaBtn.textContent = "SHA-256: 74a5f8…816c56"), 1800);
-    });
-
-    // 2. Interactive Showcase Switcher
-    const items = document.querySelectorAll(".showcase-item");
-    const imgs = document.querySelectorAll("#stageScreen img");
-    const captionEl = document.getElementById("stageCaption");
-    items.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        items.forEach(i => i.classList.remove("active"));
-        imgs.forEach(im => im.classList.remove("visible"));
-        btn.classList.add("active");
-        imgs[idx].classList.add("visible");
-        captionEl.textContent = btn.dataset.cap;
+    // 1. 顶部红丝带书签随滚动章节切换显示「扉 / 一 / 二 / 三 / 四 / 五」
+    const silkRibbon = document.getElementById("silkRibbon");
+    const sheets = document.querySelectorAll(".book-sheet[data-vol]");
+    window.addEventListener("scroll", () => {
+      let cur = "扉";
+      const mid = window.innerHeight * 0.4;
+      sheets.forEach(s => {
+        const r = s.getBoundingClientRect();
+        if (r.top <= mid) cur = s.dataset.vol;
       });
-    });
+      silkRibbon.textContent = cur;
+    }, { passive: true });
+    silkRibbon.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    // 3. Interactive 6-Theme Playground
+    // 2. 典藏书架联动案头双页试读 + 卷角翻页
+    const bookPages = [
+      {
+        book: "小王子",
+        heading: "第三章 · B-612 号小行星",
+        p1: "我花了很长时间才弄清楚他是从哪里来的。小王子向我提了许多问题，可对于我提出的问题，他似乎从来听不见。只是从他不经意流露出的只言片语中，我才渐渐明白了一切。",
+        p2Before: "我有充分的理由相信，小王子来自那颗被称为 B-612 的小行星。",
+        hl: "只有用心灵才能看得清事物，真正重要的东西，是眼睛看不见的。",
+        p2After: "",
+        remain: "本章还剩 2 页",
+        pageNum: "5 / 12 页 · 46%"
+      },
+      {
+        book: "瓦尔登湖",
+        heading: "第二章 · 我生活的地方与为何生活",
+        p1: "我步入丛林，因为我希望生活得有意义，我希望活得深刻，并汲取生命中所有的精华。然后从中学习，以免让我在生命终结时，却发现自己从来没有活过。",
+        p2Before: "清晨把英雄时代带回人间。",
+        hl: "时间只是我垂钓的溪流，我饮着溪水，同时也看见它浅浅的沙底。",
+        p2After: "清澈而安静。",
+        remain: "本章还剩 4 页",
+        pageNum: "18 / 42 页 · 42%"
+      },
+      {
+        book: "道德经",
+        heading: "第八章 · 上善若水",
+        p1: "上善若水。水善利万物而不争，处众人之所恶，故几于道。居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。",
+        p2Before: "万物并作，吾以观复。",
+        hl: "夫唯不争，故无尤。致虚极，守静笃。",
+        p2After: "归根曰静，静曰复命。",
+        remain: "本章还剩 1 页",
+        pageNum: "11 / 12 页 · 92%"
+      },
+      {
+        book: "唐宋诗词雅集",
+        heading: "定风波 · 莫听穿林打叶声",
+        p1: "莫听穿林打叶声，何妨吟啸且徐行。竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+        p2Before: "料峭春风吹酒醒，微冷，山头斜照却相迎。",
+        hl: "回首向来萧瑟处，归去，也无风雨也无晴。",
+        p2After: "—— 苏轼",
+        remain: "本章最后一页",
+        pageNum: "3 / 18 页 · 新增"
+      }
+    ];
+
+    let curBookIdx = 0;
+    let curHlBg = "rgba(255,212,38,0.42)";
+    let curHlUl = "none";
+    const paperBody = document.getElementById("paperBody");
+
+    function renderBookPage(idx, scrollToDesk) {
+      curBookIdx = ((idx % bookPages.length) + bookPages.length) % bookPages.length;
+      const d = bookPages[curBookIdx];
+      paperBody.classList.add("turning");
+      setTimeout(() => {
+        document.getElementById("paperBookName").textContent = d.book;
+        document.getElementById("paperRemain").textContent = d.remain;
+        document.getElementById("paperHeading").textContent = d.heading;
+        document.getElementById("paperP1").textContent = d.p1;
+        document.getElementById("paperP2").innerHTML =
+          d.p2Before +
+          `<span class="hl-mark" id="hlMark" style="background:${curHlBg};border-bottom:${curHlUl};">${d.hl}</span>` +
+          d.p2After;
+        document.getElementById("paperPageNum").textContent = d.pageNum;
+        paperBody.classList.remove("turning");
+      }, 150);
+
+      document.querySelectorAll(".book-slot").forEach(s => {
+        s.classList.toggle("active", Number(s.dataset.book) === curBookIdx);
+      });
+      if (scrollToDesk) {
+        document.getElementById("desk").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.querySelectorAll(".book-slot").forEach(slot => {
+      slot.addEventListener("click", () => renderBookPage(Number(slot.dataset.book), true));
+    });
+    document.getElementById("prevPageBtn").addEventListener("click", () => renderBookPage(curBookIdx - 1, false));
+    document.getElementById("nextPageBtn").addEventListener("click", () => renderBookPage(curBookIdx + 1, false));
+    document.getElementById("dogEarBtn").addEventListener("click", () => renderBookPage(curBookIdx + 1, false));
+
+    // 3. 书页红丝带书签切换
+    const pageRibbon = document.getElementById("pageRibbonBtn");
+    pageRibbon.addEventListener("click", () => pageRibbon.classList.toggle("off"));
+
+    // 4. 六大主题 + 字号 + 荧光笔 + 导读线聚光跟随
     const paper = document.getElementById("paperPreview");
-    const body = document.getElementById("paperBody");
     let fontSize = 17;
     document.querySelectorAll(".theme-card").forEach(card => {
       card.addEventListener("click", () => {
@@ -1022,20 +1489,73 @@
         card.classList.add("active");
         paper.style.backgroundColor = card.dataset.bg;
         paper.style.color = card.dataset.fg;
-        body.style.fontFamily = card.dataset.font === "serif" ? "var(--font-serif)" : "var(--font-sans)";
-        body.style.fontWeight = card.dataset.weight;
+        paperBody.style.fontFamily = card.dataset.font === "serif" ? "var(--font-serif)" : "var(--font-sans)";
+        paperBody.style.fontWeight = card.dataset.weight;
       });
     });
     document.getElementById("fontDec").addEventListener("click", () => {
       fontSize = Math.max(14, fontSize - 1);
-      body.style.fontSize = fontSize + "px";
+      paperBody.style.fontSize = fontSize + "px";
     });
     document.getElementById("fontInc").addEventListener("click", () => {
       fontSize = Math.min(22, fontSize + 1);
-      body.style.fontSize = fontSize + "px";
+      paperBody.style.fontSize = fontSize + "px";
+    });
+    document.querySelectorAll("#hlSwatches .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll("#hlSwatches .swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        curHlBg = sw.dataset.bg;
+        curHlUl = sw.dataset.ul;
+        const mark = document.getElementById("hlMark");
+        if (mark) {
+          mark.style.background = curHlBg;
+          mark.style.borderBottom = curHlUl;
+        }
+      });
     });
 
-    // 4. Coffee Donate Switcher
+    const guideBtn = document.getElementById("guideToggleBtn");
+    const guideOverlay = document.getElementById("guideOverlay");
+    const guideTop = document.getElementById("guideTop");
+    const guideBand = document.getElementById("guideBand");
+    const guideBottom = document.getElementById("guideBottom");
+    let guideOn = false;
+    guideBtn.addEventListener("click", () => {
+      guideOn = !guideOn;
+      guideBtn.classList.toggle("on", guideOn);
+      guideBtn.textContent = guideOn ? "导读线：开" : "导读线：关";
+      guideOverlay.classList.toggle("on", guideOn);
+    });
+    function moveGuide(clientY) {
+      if (!guideOn) return;
+      const rect = paper.getBoundingClientRect();
+      const bandH = 54;
+      const relY = Math.max(54, Math.min(rect.height - 96, clientY - rect.top - bandH / 2));
+      guideTop.style.height = relY + "px";
+      guideBand.style.top = relY + "px";
+      guideBottom.style.top = (relY + bandH) + "px";
+    }
+    paper.addEventListener("mousemove", e => moveGuide(e.clientY));
+    paper.addEventListener("touchmove", e => {
+      if (e.touches[0]) moveGuide(e.touches[0].clientY);
+    }, { passive: true });
+
+    // 5. 动效图版切换
+    const scItems = document.querySelectorAll(".showcase-item");
+    const scImgs = document.querySelectorAll("#stageScreen img");
+    const scCap = document.getElementById("stageCaption");
+    scItems.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        scItems.forEach(i => i.classList.remove("active"));
+        scImgs.forEach(im => im.classList.remove("visible"));
+        btn.classList.add("active");
+        scImgs[idx].classList.add("visible");
+        scCap.textContent = btn.dataset.cap;
+      });
+    });
+
+    // 6. 咖啡赞赏切换
     const donateBox = document.getElementById("coffee");
     const donateImg = document.getElementById("donateQrImg");
     const donateHint = document.getElementById("donateHint");
@@ -1053,7 +1573,7 @@
       });
     });
 
-    // 5. Lightbox Gallery Preview
+    // 7. 画廊灯箱放大
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightboxImg");
     document.querySelectorAll(".gallery-card img").forEach(img => {
@@ -1064,7 +1584,7 @@
     });
     lb.addEventListener("click", () => lb.classList.remove("open"));
 
-    // 6. Scroll Reveal
+    // 8. 滚动渐显与拱形阅读弧动画
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
     }, { threshold: 0.12 });
