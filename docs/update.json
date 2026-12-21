@@ -1,0 +1,13 @@
+{
+  "versionCode": 3,
+  "versionName": "1.1.0",
+  "publishedAt": "2026-12-21",
+  "apkSize": 29125675,
+  "apkUrl": "https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk",
+  "releaseUrl": "https://github.com/cndichengyu/folio-books/releases/tag/v1.1.0",
+  "notes": [
+    "新增软件内部更新：设置页支持一键检查新版本、应用内流式下载与校验，下载完成后自动调起安装",
+    "支持启动时后台静默检查更新（可在设置中随时开关，或跳过指定版本）",
+    "发现新版本时主页右上角设置按钮与设置页提供轻巧角标提示，并提供浏览器下载兜底通道"
+  ]
+}

@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/folio-books/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/cndichengyu/folio-books/releases/download/v1.0.1/folio-books-v1.0.1.apk"><strong>⬇️ 立即下载 (v1.0.1)</strong></a>
+  <a href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk"><strong>⬇️ 立即下载 (v1.1.0)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/folio-books/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -46,9 +46,9 @@
 
 ## 下载安装
 
-前往 [Releases 页面](https://github.com/cndichengyu/folio-books/releases/tag/v1.0.1) 或点击下方直链获取最新版本：
+前往 [Releases 页面](https://github.com/cndichengyu/folio-books/releases/tag/v1.1.0) 或点击下方直链获取最新版本：
 
-- 👉 **[下载 folio-books-v1.0.1.apk](https://github.com/cndichengyu/folio-books/releases/download/v1.0.1/folio-books-v1.0.1.apk)**
+- 👉 **[下载 folio-books-v1.1.0.apk](https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk)**
 
 ## 请开发者喝杯咖啡 ☕
 
