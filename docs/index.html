@@ -179,6 +179,9 @@
       box-shadow: var(--spread-shadow);
       overflow: hidden;
     }
+    #top.book-sheet { overflow: visible; }
+    #top .cover-left { border-radius: 26px 0 0 26px; }
+    #top .cover-right { border-radius: 0 26px 26px 0; }
 
     /* 实体对开双页：左页 + 真实书脊中缝阴影 + 右页 */
     .book-spread {
@@ -329,10 +332,103 @@
     }
     .hero-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 28px;
-      margin-bottom: 30px;
+      align-items: center;
+      margin-top: 26px;
+      margin-bottom: 12px;
+    }
+
+    /* 国内高速下载节点切换下拉（温润纸本风格，与地图官网同源自动测速） */
+    .mirror-dropdown { position: relative; }
+    .btn-mirror-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .btn-mirror-trigger:hover { transform: translateY(-2px); border-color: var(--accent); background: #fffdf8; }
+    .btn-mirror-trigger svg { transition: transform 0.22s; }
+    .mirror-dropdown.open .btn-mirror-trigger svg { transform: rotate(180deg); }
+    .mirror-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 244px;
+      padding: 8px;
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 20px 48px rgba(34, 24, 12, 0.16);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1);
+      z-index: 40;
+    }
+    .mirror-dropdown.open .mirror-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .mirror-menu-title {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 6px 12px 8px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 4px;
+    }
+    .mirror-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.16s, color 0.16s;
+    }
+    .mirror-item:hover { background: var(--paper-tint); }
+    .mirror-item.active {
+      background: rgba(229, 94, 24, 0.10);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .mirror-item .ms-val {
+      font-style: normal;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+    .mirror-item.active .ms-val { color: var(--accent); }
+    .mirror-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #28a745;
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.18);
+      flex-shrink: 0;
     }
 
     /* 真正的图书「目录」引导点线 */
@@ -854,9 +950,40 @@
       font-family: var(--font-serif);
       font-size: 13px;
     }
-    .colophon .orn { color: var(--gold); letter-spacing: 0.45em; margin-bottom: 10px; font-size: 16px; }
-    .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--font-sans); }
+    .colophon .orn { color: var(--gold); letter-spacing: 0.45em; margin-bottom: 12px; font-size: 16px; }
+    .footer-links { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--font-sans); }
     .footer-links a:hover { color: var(--ink); }
+    .series-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+      font-family: var(--font-sans);
+    }
+    .series-bar .series-label {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-right: 4px;
+    }
+    .series-bar a {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px solid var(--rule);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      transition: all 0.2s;
+    }
+    .series-bar a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
 
     /* Lightbox */
     .lightbox {
@@ -883,6 +1010,8 @@
       .nav-links, .silk-ribbon { display: none; }
       .book-spread { grid-template-columns: 1fr; }
       .book-spread::after { display: none; }
+      #top .cover-left { border-radius: 26px 26px 0 0; }
+      #top .cover-right { border-radius: 0 0 26px 26px; }
       .page-leaf, .page-single { padding: 34px 24px 36px; }
       .bookshelf-row { grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .notes-grid { grid-template-columns: 1fr; }
@@ -915,7 +1044,7 @@
         <a href="#rhythm">阅读节律</a>
         <a href="#exlibris">藏书票</a>
       </div>
-      <a class="nav-cta" href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk">立即下载</a>
+      <a class="nav-cta js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk">高速下载</a>
     </nav>
   </div>
 
@@ -944,12 +1073,34 @@
               把纸质书的克制与阅读的仪式感装进口袋。支持 EPUB、PDF 与 TXT 本地精排，通透液态玻璃与温润纸色相得益彰，静谧离线，无广告打扰。
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk">
+              <a class="btn-primary js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                立即下载
+                免费高速下载
               </a>
+
+              <div class="mirror-dropdown" id="mirror-dropdown">
+                <button class="btn-mirror-trigger" id="mirror-toggle" type="button" aria-expanded="false" aria-controls="mirror-menu">
+                  <span id="mirror-btn-label">切换下载节点</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+                <div class="mirror-menu" id="mirror-menu" role="menu">
+                  <div class="mirror-menu-title">自动测速国内加速线路</div>
+                  <a class="mirror-item active" data-mirror="0" role="menuitem" href="https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><span>高速线路 1</span><em class="ms-val">测速中</em></a>
+                  <a class="mirror-item" data-mirror="1" role="menuitem" href="https://gh-proxy.com/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><span>高速线路 2</span><em class="ms-val">测速中</em></a>
+                  <a class="mirror-item" data-mirror="2" role="menuitem" href="https://gh.ddlc.top/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><span>高速线路 3</span><em class="ms-val">测速中</em></a>
+                  <a class="mirror-item" data-mirror="3" role="menuitem" href="https://git.yylx.win/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><span>高速线路 4</span><em class="ms-val">测速中</em></a>
+                  <a class="mirror-item" data-mirror="4" role="menuitem" href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><span>GitHub 官方直链</span><em class="ms-val">海外直连</em></a>
+                </div>
+              </div>
+
               <a class="btn-secondary" href="#desk">翻开案头试读</a>
             </div>
+            <p class="mirror-status" id="mirror-status">
+              <i class="dot-live"></i>
+              <span>正在自动优选最快国内节点…</span>
+            </p>
           </div>
 
           <!-- 实体图书目录 -->
@@ -1331,9 +1482,9 @@
               开箱附赠数部精排经典，也随时欢迎安放你私藏的每一本好书。纯粹离线，免费使用。
             </p>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-              <a class="btn-primary" href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk">
+              <a class="btn-primary js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                立即下载 Android 版
+                免费高速下载
               </a>
               <a class="btn-secondary" href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">
                 全部版本 ↗
@@ -1367,8 +1518,15 @@
       <div class="orn">❖ ❖ ❖</div>
       <div class="footer-links">
         <a href="https://github.com/cndichengyu/folio-books" target="_blank" rel="noopener">GitHub 项目页</a>
-        <a href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">版本下载</a>
-        <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">同系列作品：备忘录 Memo Notes</a>
+        <a href="https://github.com/cndichengyu/folio-books/releases" target="_blank" rel="noopener">全部版本</a>
+        <a href="update.json" target="_blank" rel="noopener">update.json</a>
+      </div>
+      <div class="series-bar" aria-label="同系列作品">
+        <span class="series-label">同系列</span>
+        <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">备忘录</a>
+        <a href="https://cndichengyu.github.io/atlas-maps/" target="_blank" rel="noopener">地图</a>
+        <a href="https://cndichengyu.github.io/ios-keyboard/" target="_blank" rel="noopener">输入法</a>
+        <a href="https://cndichengyu.github.io/atmos-weather/" target="_blank" rel="noopener">天气</a>
       </div>
       <p>图书 · Folio Books — 致敬纸页与静心阅读。</p>
     </footer>
@@ -1589,6 +1747,74 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // 9. 国内高速下载线路自动测速选优与节点下拉切换（与地图官网同源）
+    const mirrorDropdown = document.getElementById("mirror-dropdown");
+    const mirrorToggle = document.getElementById("mirror-toggle");
+    const mirrorItems = Array.from(document.querySelectorAll(".mirror-item"));
+    const primaryLinks = document.querySelectorAll(".js-dl-primary");
+    const mirrorStatusSpan = document.querySelector("#mirror-status span");
+    const mirrorBtnLabel = document.getElementById("mirror-btn-label");
+
+    if (mirrorDropdown && mirrorToggle) {
+      mirrorToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = mirrorDropdown.classList.toggle("open");
+        mirrorToggle.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!mirrorDropdown.contains(e.target)) {
+          mirrorDropdown.classList.remove("open");
+          mirrorToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function pickMirror(idx, statusMsg, shortName) {
+      const item = mirrorItems[idx];
+      if (!item) return;
+      mirrorItems.forEach((l) => l.classList.remove("active"));
+      item.classList.add("active");
+      const url = item.getAttribute("href");
+      if (url) primaryLinks.forEach((a) => a.setAttribute("href", url));
+      if (mirrorStatusSpan && statusMsg) mirrorStatusSpan.textContent = statusMsg;
+      if (mirrorBtnLabel && shortName) mirrorBtnLabel.textContent = shortName;
+    }
+
+    mirrorItems.forEach((item, idx) => {
+      item.addEventListener("click", () => {
+        const name = item.querySelector("span")?.textContent || `线路 ${idx + 1}`;
+        const ms = item.querySelector(".ms-val")?.textContent || "";
+        pickMirror(idx, `已切换至：${name}${ms ? ` (${ms})` : ""}`, name);
+        mirrorDropdown?.classList.remove("open");
+        mirrorToggle?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const probes = [
+      { idx: 0, name: "高速线路 1", ping: "https://gh-proxy.org/" },
+      { idx: 1, name: "高速线路 2", ping: "https://gh-proxy.com/" },
+      { idx: 2, name: "高速线路 3", ping: "https://gh.ddlc.top/" },
+      { idx: 3, name: "高速线路 4", ping: "https://git.yylx.win/" },
+    ];
+    let pickedFastest = false;
+    probes.forEach((m) => {
+      const t0 = performance.now();
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 3200);
+      fetch(m.ping, { mode: "no-cors", cache: "no-store", signal: ctrl.signal })
+        .then(() => {
+          clearTimeout(tm);
+          const ms = Math.max(12, Math.round(performance.now() - t0));
+          const msEl = mirrorItems[m.idx]?.querySelector(".ms-val");
+          if (msEl) msEl.textContent = `${ms}ms`;
+          if (!pickedFastest) {
+            pickedFastest = true;
+            pickMirror(m.idx, `已优选最快国内节点：${m.name} (${ms}ms)`, m.name);
+          }
+        })
+        .catch(() => clearTimeout(tm));
+    });
   </script>
 </body>
 </html>

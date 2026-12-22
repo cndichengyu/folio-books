@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/folio-books/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk"><strong>⬇️ 立即下载 (v1.1.0)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"><strong>⚡ 国内高速下载 (v1.1.1)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/folio-books/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -46,9 +46,13 @@
 
 ## 下载安装
 
-前往 [Releases 页面](https://github.com/cndichengyu/folio-books/releases/tag/v1.1.0) 或点击下方直链获取最新版本：
+官网与软件内部更新均内置**多节点自动测速与 4 线程分片高速下载**，国内用户推荐优先使用下方高速加速线路：
 
-- 👉 **[下载 folio-books-v1.1.0.apk](https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk)**
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk)**
+- **[GitHub 官方直链 (folio-books-v1.1.1.apk)](https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/folio-books/releases/tag/v1.1.1)
 
 ## 请开发者喝杯咖啡 ☕
 
@@ -71,4 +75,4 @@
 
 ---
 
-同系列作品：[备忘录 · Memo Notes](https://cndichengyu.github.io/memo-notes/)
+同系列作品：[备忘录 · Memo Notes](https://cndichengyu.github.io/memo-notes/) · [地图 · Atlas Maps](https://cndichengyu.github.io/atlas-maps/) · [输入法 · iOS Keyboard](https://cndichengyu.github.io/ios-keyboard/) · [天气 · Atmos Weather](https://cndichengyu.github.io/atmos-weather/)

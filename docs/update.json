@@ -1,13 +1,20 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1.0",
-  "publishedAt": "2026-12-21",
+  "versionCode": 4,
+  "versionName": "1.1.1",
+  "publishedAt": "2026-12-22",
   "apkSize": 29125675,
-  "apkUrl": "https://github.com/cndichengyu/folio-books/releases/download/v1.1.0/folio-books-v1.1.0.apk",
-  "releaseUrl": "https://github.com/cndichengyu/folio-books/releases/tag/v1.1.0",
+  "apkUrl": "https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk",
+  "releaseUrl": "https://github.com/cndichengyu/folio-books/releases/tag/v1.1.1",
+  "mirrors": [
+    "https://gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/folio-books/releases/download/v1.1.1/folio-books-v1.1.1.apk"
+  ],
   "notes": [
-    "新增软件内部更新：设置页支持一键检查新版本、应用内流式下载与校验，下载完成后自动调起安装",
-    "支持启动时后台静默检查更新（可在设置中随时开关，或跳过指定版本）",
-    "发现新版本时主页右上角设置按钮与设置页提供轻巧角标提示，并提供浏览器下载兜底通道"
+    "软件内部更新全面升级高速下载：内置国内多条高速线路自动并发测速选优 + 4 线程 HTTP Range 分片并发加速，支持后台下载与断线自动切换备用节点",
+    "更新检测升级为官网 + jsDelivr 双 CDN + GitHub Releases API 多源容灾，国内免翻墙极速秒检",
+    "浏览器兜底下载同步默认走国内高速加速线路"
   ]
 }
